@@ -43,8 +43,36 @@ The macOS clipboard path has been verified on Apple Silicon against Ubuntu x86_6
 including Finder-copied JPEG/PNG photos and screenshots. The macOS voice installer still
 needs a real-Mac verification run; please report its output, pass or fail.
 
+## Configuration
+
+Each tool reads its settings from environment variables, so nothing in this repository names a
+person or a machine.
+
+| Variable | Read by | Default | Meaning |
+|---|---|---|---|
+| `REMOTE_SESSION_HOST` | `session/remote_session.sh`, `clipboard/install.sh`, `voice/install.sh` | none (required) | SSH alias of the box, from `~/.ssh/config` |
+| `REMOTE_SESSION_SERVER` | `session/remote_session.sh` | unset | What `hostname` prints on the box. When it matches, commands run locally instead of over ssh |
+| `LC_CLIPBOARD_SINK` | `clipboard/clip_shim.py`, set through `SetEnv` in `~/.ssh/config` | unset (use the bridge) | `osc52` makes copy go through the terminal, as in [clipboard/README.md](clipboard/README.md#copy-without-any-bridge-osc-52-macos-terminals) |
+| `CLIPBOARD_BRIDGE_PORT` | `clipboard/clip_shim.py` | `18377` | Port the shim on the box connects to through the tunnel |
+| `CLIPBOARD_BRIDGE_IDLE_S` | `clipboard/clipboard_bridge.py` | `300` | Seconds of inactivity after which the socket-activated bridge exits |
+| `CLIPBOARD_BRIDGE_DEBUG` | `clipboard/clipboard_bridge.py` | unset | `1` logs per-tool timings |
+
+The installers and the bridge itself use fixed ports (clipboard 18377, voice 4713), so `CLIPBOARD_BRIDGE_PORT` matters
+only for a tunnel you forward yourself.
+
 ## Conventions
 
 - Nothing here holds a host name, user name, address or key. Each tool reads its
   settings from environment variables documented in its README.
 - Every tool works in bash and zsh, on Linux and macOS clients.
+
+## Where this fits
+
+devbox-kit is one piece of the Claude Code setup described in
+[claude-code-setup](https://github.com/farhanferoz/claude-code-setup), which maps each
+practice to the repository that provides it and installs the pieces with one command. The
+kit works alone as well: clone it and follow the quick start above.
+
+## Licence
+
+MIT, see [LICENSE](LICENSE).
