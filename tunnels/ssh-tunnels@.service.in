@@ -9,8 +9,10 @@ StartLimitIntervalSec=0
 EnvironmentFile=%h/.config/devbox-kit/tunnels/%i.env
 # ExitOnForwardFailure: a connection without its tunnels is worthless, so quit and retry instead of
 # sitting connected and useless. ServerAlive: a dead link (wake, Wi-Fi change) is noticed within 45 s.
+# ConnectTimeout: a connect started before the network is up (boot: one second before Tailscale ran) hangs
+# for over two minutes otherwise; with it the attempt ends after 10 s and is retried.
 # Options given here win over ~/.ssh/config.
-ExecStart=/usr/bin/ssh -N -T -o BatchMode=yes -o ExitOnForwardFailure=yes -o ServerAliveInterval=15 -o ServerAliveCountMax=3 -o ControlMaster=no -o ControlPath=none -o ForwardAgent=no $FORWARDS %i
+ExecStart=/usr/bin/ssh -N -T -o BatchMode=yes -o ConnectTimeout=10 -o ExitOnForwardFailure=yes -o ServerAliveInterval=15 -o ServerAliveCountMax=3 -o ControlMaster=no -o ControlPath=none -o ForwardAgent=no $FORWARDS %i
 Restart=always
 RestartSec=10
 
