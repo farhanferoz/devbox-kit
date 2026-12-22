@@ -11,10 +11,10 @@
 # Then give the command a short name:
 #   alias box=remote_session
 
-# Remote shells started by ssh are non-interactive and may not have ~/.cargo/bin on
-# PATH, which is where `cargo install shpool` puts it.
+# Remote shells started by ssh are non-interactive and may have neither place on their PATH:
+# `cargo install shpool` puts it in ~/.cargo/bin, setup/setup.sh in ~/.local/bin.
 # shellcheck disable=SC2016  # expands on the server, not here
-_rs_remote_path='PATH="$HOME/.cargo/bin:$PATH"'
+_rs_remote_path='PATH="$HOME/.cargo/bin:$HOME/.local/bin:$PATH"'
 
 # Uptime, memory and whichever GPU tool the box has (NVIDIA or AMD).
 _rs_status_cmd='uptime; free -h | head -n 2
@@ -44,8 +44,10 @@ _rs_shpool() {
         shpool "$@"
     elif [ -x "$HOME/.cargo/bin/shpool" ]; then
         "$HOME/.cargo/bin/shpool" "$@"
+    elif [ -x "$HOME/.local/bin/shpool" ]; then
+        "$HOME/.local/bin/shpool" "$@"
     else
-        echo "remote_session: shpool not found on PATH or in ~/.cargo/bin" >&2
+        echo "remote_session: shpool not found on PATH, in ~/.cargo/bin or in ~/.local/bin" >&2
         return 1
     fi
 }

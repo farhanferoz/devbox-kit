@@ -7,17 +7,30 @@ Each folder is one self-contained tool with its own README. Take only the ones y
 
 | Folder | What it does | Needs on the box | Needs on your machine |
 |---|---|---|---|
+| [`setup/`](setup/README.md) | **Start here.** One command on the box: your assistant (Claude Code, Antigravity or Codex) keeps running when your laptop is closed, and you can pick it up on your phone | systemd, curl | ssh, and the assistant's app or a browser |
 | [`session/`](session/README.md) | Persistent terminal sessions: `box`, `box ls`, `box kill <name>`, `box status` | shpool (Rust, user service) | ssh, bash or zsh |
 | [`clipboard/`](clipboard/README.md) | Copy from Claude Code on the box to your clipboard; paste screenshots and text into it | python3; Debian/Ubuntu-style `~/.bashrc` | python3; Linux: wl-clipboard or xclip; macOS: optional pngpaste |
 | [`voice/`](voice/README.md) | Your microphone for Claude Code `/voice` on the box (no authentication: read its Security section) | Debian or Ubuntu, sudo for apt | Linux: PipeWire; macOS: Homebrew PulseAudio |
 | [`tunnels/`](tunnels/README.md) | One always-on SSH connection carrying the two above (installed by them) | sshd | Linux: systemd; macOS: launchd |
 
-## Quick start (Mac or Linux, everything in order)
+## Quick start
+
+On the box:
+
+```bash
+git clone https://github.com/farhanferoz/devbox-kit ~/dev/devbox-kit && ~/dev/devbox-kit/setup/setup.sh install
+```
+
+[setup/README.md](setup/README.md) says what the command asks you. An agent can follow
+[setup/FOR_AGENTS.md](setup/FOR_AGENTS.md). The rest of this page adds the comforts on your own machine:
+one word to open a session, copy and paste, and voice.
+
+## The other tools (Mac or Linux, everything in order)
 
 `mybox` below is your SSH alias for the box. Each step ends with a check; stop at the first
 one that fails and read that tool's "When it does not work" section.
 
-1. **On the box:** install shpool as a user service, as in
+1. **On the box:** the quick start above has done this step. Without it, install shpool as a user service, as in
    [session/README.md, step 1](session/README.md#1-on-the-box-the-server).
    Check: `shpool list` prints a `NAME STATUS` header.
 2. **On your machine:** give the box an SSH alias with key login,

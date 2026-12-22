@@ -23,7 +23,8 @@ away from never locks you out.
 
 ## 1. On the box (the server)
 
-Install shpool and run its daemon as a user service. These are the upstream
+[`setup/setup.sh install`](../setup/README.md) does this step for you, with shpool's ready-made program.
+To do it by hand, install shpool and run its daemon as a user service. These are the upstream
 instructions from shpool's README (for version 0.11.3):
 
 ```bash
